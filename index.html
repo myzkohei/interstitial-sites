@@ -110,7 +110,7 @@ footer{max-width:1120px;margin:0 auto;padding:18px 20px 40px;color:var(--muted);
   <p class="lead">同じ大きさの剛体球（半径 <span class="tex">R</span>）でつくる面心立方（fcc）・六方最密（hcp）・体心立方（bcc）の3つの構造について、隙間の位置・入る球の大きさ・個数を、正確な座標で描いた図を動かしながら比較します。1〜7節は剛体球モデルによる幾何学、8節は実際の結晶との関係です。立体図はドラッグ（指1本）で回転、2本指で拡大・縮小できます。</p>
 </header>
 <nav class="toc" aria-label="目次"><div class="in">
-  <a href="#s1">1 構造と充填</a><a href="#s2">2 最密：四面体</a><a href="#s3">3 最密：八面体</a><a href="#s4">4 最密：個数</a><a href="#s5">5 bcc：八面体</a><a href="#s6">6 bcc：四面体</a><a href="#s7">7 比較</a><a href="#s8">8 実際の結晶</a><a href="#s9">検証</a>
+  <a href="#s1">1 構造と充填</a><a href="#s2">2 最密：四面体</a><a href="#s3">3 最密：八面体</a><a href="#s4">4 最密：個数</a><a href="#s5">5 bcc：八面体</a><a href="#s6">6 bcc：四面体</a><a href="#s7">7 比較</a><a href="#s8">8 実際の結晶</a>
 </div></nav>
 <main>
 
@@ -591,18 +591,12 @@ footer{max-width:1120px;margin:0 auto;padding:18px 20px 40px;color:var(--muted);
 </div>
 </section>
 
-<!-- ================= 9 ================= -->
-<section id="s9">
-<h2><span class="no">検証</span>図に用いた座標の数値検証</h2>
-<p class="txt">このページの図はすべて <span class="tex">R=1</span> とした厳密な座標から描いています。下の表は、ページを開いたときにその座標から実際に計算した値と理論値の照合結果です。</p>
-<div class="tblwrap"><table id="vtab"><thead><tr><th>項目</th><th>座標からの計算値</th><th>理論値</th><th>一致</th></tr></thead><tbody></tbody></table></div>
-</section>
 </main>
 <footer>図は three.js による3次元描画と SVG によるベクトル描画です。立体図が表示されない場合は、WebGL が有効なブラウザで開いてください。</footer>
 
 <script src="three/three.min.js"></script>
 <script id="geom">
-/* ===== 幾何（R = 1）。図と検証表の両方がこのコードの座標を使う ===== */
+/* ===== 幾何（R = 1）。図はこの座標から描く。verify() は verify.js から実行する検証用 ===== */
 var G=(function(){
   var S2=Math.SQRT2,S3=Math.sqrt(3),S6=Math.sqrt(6),H=2*S6/3,E=1e-9;
   var RT=S6/2-1,RO=S2-1;
@@ -1212,11 +1206,6 @@ $('st-reset').onclick=function(){v5.view();};
   s.text([g/2,-0.2],'2R/√3','font-size="0.18" font-weight="700" fill="'+CSS.dim+'"').text([g+0.22,H/2],'h','font-size="0.24" font-style="italic" font-weight="700" fill="'+CSS.dim+'"').text([g/2-0.3,H/2+0.12],'2R','font-size="0.2" font-weight="700"');
   s.text([2.75,0.17],'A層','font-size="0.17" fill="'+CSS.A+'"').text([2.75,H+0.17],'B層','font-size="0.17" fill="'+CSS.B+'"');
   $('svgHb').innerHTML=s.end();})();
-
-/* ================= 検証表 ================= */
-(function(){var rows=G.verify(),h='';rows.forEach(function(r){var isInt=Math.abs(r.exp-Math.round(r.exp))<1e-12;
-  h+='<tr><td>'+r.name+'</td><td class="num">'+(isInt?Math.round(r.val*1e6)/1e6:r.val.toFixed(6))+'</td><td class="num">'+(isInt?r.exp:r.exp.toFixed(6))+'</td><td class="'+(r.ok?'okmark':'ngmark')+'">'+(r.ok?'一致':'不一致')+'</td></tr>';});
-  document.querySelector('#vtab tbody').innerHTML=h;})();
 
 build1();build1b();build2();build3();draw4(0);build5o();build6t();build7c();build5a();build5();drawO110('8',BC.rO,BC.rO,true);
 })();
